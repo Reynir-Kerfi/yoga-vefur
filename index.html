@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="is"><head><meta charset="utf-8">
+<title>Yogasafnið</title>
+<meta name="claude:search" content="Yogavefur á íslensku með safni af yin og alhliða yogastöðum. Hver staða hefur teikningu, kennsluvideo, skref, ávinning, varúð og léttari útgáfu. Videotímar sýna allar stöður tímans sem tengla og af hverri stöðu er tengill til baka í tímann. Plómublár og kóralrauður, með teiknuðum fígúrum. Yoga pose library, asana guide.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1129);--ink:light-dark(#2a1838,#f8eefb);--soft:light-dark(#66547a,#c4b2d3);--line:light-dark(#e2d8ea,#493659);
+--plum:#35204a;--coral:#ff7a59;--sun:#ffd257;--yb:light-dark(#e6dcf2,#38264c);--ab:light-dark(#ffe0d6,#51291f);--link:light-dark(#a8330f,#ffa58d);--y:light-dark(#5b3a86,#c9a8f2);--a:light-dark(#d4481f,#ff8a6b);--far:light-dark(#b39fcd,#7d609f);--afar:light-dark(#f2a48e,#a0503b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 'Alegreya Sans',Candara,'Segoe UI',sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;text-wrap:balance}h1{font-size:clamp(34px,5.5vw,52px)}h2{font-size:clamp(24px,3vw,30px)}h3{font-size:20px}
+p{margin:0;max-width:62ch}a{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.w{max-width:1200px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--plum);color:#fff}header .w{display:flex;flex-wrap:wrap;align-items:center;column-gap:24px;padding-block:6px}
+header a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}header .logo{font-weight:800;font-size:23px;margin-right:auto}
+nav{display:flex;gap:18px}nav a[aria-current]{box-shadow:inset 0 -3px var(--coral)}
+main{padding-bottom:64px}
+input,select,button{font:inherit;color:inherit;min-height:44px}
+input,select{background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:6px 14px}
+.soft{color:var(--soft)}.sm{font-size:16px}
+/* forsíða */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.duo a{color:#fff;text-decoration:none;display:flex;flex-direction:column;padding:28px max(16px,4vw) 0;overflow:hidden;background:var(--plum)}
+.duo a+a{background:var(--coral);color:#2a1220}.duo b{font-size:clamp(34px,6vw,60px);line-height:1;font-weight:800}
+.duo svg{display:block;width:100%;max-width:560px;margin:auto auto 0;--p:var(--plum);--n:#cdb3ee;--f:#80639f}.duo a+a svg{--p:var(--coral);--n:#4a1826;--f:#a83e2c}
+.duo a:hover b{text-decoration:underline;text-decoration-thickness:4px}
+.find{padding-block:28px}.find form{display:flex;gap:10px;margin-top:10px}.find input{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:8px 22px;border:0;border-radius:8px;background:var(--plum);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+:root .btn.go{background:var(--coral);color:#2a1220}
+section{padding-top:36px}section>h2{margin-bottom:16px}
+/* spjöld */
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:22px 16px}
+.c{color:inherit;text-decoration:none;display:block}.c:hover h3{text-decoration:underline}
+.pic{display:block;border-radius:12px;overflow:hidden}.y{--p:var(--yb);background:var(--yb);--n:var(--y);--f:var(--far)}.a{--p:var(--ab);background:var(--ab);--n:var(--a);--f:var(--afar)}
+.pic svg,.st svg{display:block;width:100%}.c h3{margin:8px 0 2px}
+.lv{display:inline-flex;align-items:center;gap:7px;font-size:16px;color:var(--soft)}.lv i{display:inline-flex;gap:3px}.lv i u{width:8px;height:8px;border-radius:9px;border:1.5px solid currentColor}.lv i u.on{background:currentColor}
+.t{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:12px;padding:14px 6px}
+/* síur */
+.bar{display:flex;flex-wrap:wrap;gap:10px;padding-block:18px;align-items:center}.bar input{flex:1 1 220px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{border:1.5px solid var(--line);background:none;border-radius:8px;padding:4px 14px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+/* tími og staða */
+.play{align-self:start;border-radius:12px;overflow:hidden;background:#000}.play iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.back{background:var(--sun);color:#2a1838}.back .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
+.back a{color:inherit;font-weight:700;min-height:48px;display:inline-flex;align-items:center}.back .x{margin-left:auto}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;padding-top:28px;align-items:center}
+.info{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.st{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px 20px}
+.st a{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;color:inherit;text-decoration:none;padding:4px;border-radius:12px}.st a:hover strong{text-decoration:underline}.st .pic{border-radius:9px}.st strong{display:block;font-size:19px;line-height:1.15;color:var(--link)}
+.st a.last{outline:2.5px solid var(--coral)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px}
+ol.s{padding-left:1.3em;margin:0;font-size:19px}ol.s li{padding:5px 0 5px 4px}ol.s li::marker{font-weight:800;color:var(--link)}
+dl{margin:0}dt{font-weight:800;font-size:20px}dd{margin:0 0 16px}
+.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:32px}
+footer{background:var(--plum);color:#e9dcf3;padding-block:26px;font-size:16px}
+@media(max-width:720px){.top,.two{grid-template-columns:minmax(0,1fr)}.duo a{padding-top:20px}.duo a span{font-size:16px;line-height:1.3}header .w{column-gap:16px}nav{gap:16px}}
+@media(max-width:430px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}.c h3{font-size:18px}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="#forsida">Yogasafnið</a><nav aria-label="Aðalvalmynd"><a href="#safn" id="n-safn">Stöður</a><a href="#timar" id="n-timar">Videotímar</a></nav></div></header>
+<main id="m" tabindex="-1" style="outline:0"></main>
+<footer><div class="w"><p>Hlustaðu á líkamann og hættu ef þú finnur sting. Leitaðu ráða hjá lækni eða sjúkraþjálfara ef þú ert með meiðsli, sjúkdóm eða á meðgöngu.</p><p style="padding-top:8px">Videoin eru í eigu þeirra sem gerðu þau og spilast frá YouTube.</p></div></footer>
+<script src="data.js"></script>
+<script>{
+const m=document.getElementById('m'),LV=['','Auðvelt','Miðlungs','Krefjandi'],FL={y:'Yin',a:'Alhliða'};
+const AREAS=['Mjaðmir','Bak','Fætur','Axlir og bringa','Kviður og miðja'];
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/þ/g,'th').replace(/ð/g,'d').replace(/æ/g,'ae');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ids=Object.keys(POSES),cls=id=>CLASSES.find(c=>c.id===id);
+// Á eigin léni spilast video inni á síðunni. Þar sem innfelling er lokuð opnast þau á YouTube.
+const INN=/(^|\.)kerfi\.pro$|\.github\.io$|^localhost$/.test(location.hostname);
+const vid=(id,t)=>`<a class="btn go" data-yt="${id}" data-t="${esc(t)}" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">▶ ${INN?t:t+' á YouTube'}</a>`;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-yt]');if(!a||!INN||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+ const b=document.getElementById('sv'),i=document.createElement('iframe');i.src=`https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0&playsinline=1`;i.title=a.dataset.t;i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;i.referrerPolicy='strict-origin-when-cross-origin';
+ b.className='play';b.removeAttribute('style');b.replaceChildren(i);b.scrollIntoView({block:'nearest'})});
+const f={k:'',n:0,o:'',q:''};
+const pl=(p,w,c)=>p?`<polyline points="${p}" stroke="var(--${c})" stroke-width="${w}"/>`:'';
+// Teiknar mynd stöðu út frá liðapunktum í data.js
+function fig(id,label){const p=POSES[id].m,[x,y]=p.h.split(','),t=p.top;
+ return `<svg viewBox="0 -14 220 180" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'} fill="none" stroke-linecap="round" stroke-linejoin="round">`+
+ (t?'<rect x="8" y="18" width="204" height="114" rx="10" fill="var(--f)" opacity=".28"/>':'<path d="M8 157H212" stroke="var(--f)" stroke-width="5" opacity=".6"/>')+
+ (p.p||[]).map(r=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="5" fill="#ffd257"/>`).join('')+
+ pl(p.A,9,'f')+pl(p.L,13,'f')+pl(p.t,21,'n')+pl(p.l,13,'n')+`<circle cx="${x}" cy="${y}" r="13" fill="var(--n)" stroke="var(--p)" stroke-width="3"/>`+pl(p.a,14,'p')+pl(p.a,9,p.a&&(t||p.A)?'n':'f')+'</svg>'}
+const tone=(id,k)=>k&&POSES[id].k.includes(k)?k:POSES[id].k[0];
+const lv=n=>`<span class="lv"><i aria-hidden="true">${[1,2,3].map(i=>`<u${i<=n?' class="on"':''}></u>`).join('')}</i>${LV[n]}</span>`;
+const card=(id,k)=>`<a class="c" href="#stada-${id}"><span class="pic ${tone(id,k)}">${fig(id)}</span><h3>${POSES[id].is}</h3>${lv(POSES[id].n)}</a>`;
+const tcard=c=>`<a class="c" href="#timi-${c.id}"><span class="strip ${c.k}">${[0,Math.floor(c.st.length/2),c.st.length-1].map(i=>fig(c.st[i])).join('')}</span><h3>${c.is}</h3><p class="soft sm">${FL[c.k]}, ${c.min} mín, ${c.st.length} stöður</p>${lv(c.n)}</a>`;
+
+function home(){m.innerHTML=`<h1 class="w" style="padding-block:22px 18px">Finndu stöðuna áður en tíminn byrjar</h1>
+<div class="duo"><a href="#safn-yin"><b>Yin</b><span>Rólegt, stöðum haldið lengi</span>${fig('svanur')}</a><a href="#safn-alhlida"><b>Alhliða</b><span>Styrkur, jafnvægi og liðleiki</span>${fig('hastada')}</a></div>
+<div class="w"><div class="find"><label for="hq"><strong>Leita að stöðu</strong></label><form id="hf"><input id="hq" type="search" placeholder="Til dæmis dúfa, pigeon eða mjaðmir" autocomplete="off"><button class="btn">Leita</button></form></div>
+<section style="padding-top:8px"><h2>Videotímar</h2><div class="t">${['innri-fridur','mildur-byrjendatimi','hljodlatt-flaedi'].map(i=>tcard(cls(i))).join('')}</div><p style="padding-top:20px"><a href="#timar">Sjá alla ${CLASSES.length} tímana</a></p></section></div>`;
+document.getElementById('hf').onsubmit=e=>{e.preventDefault();Object.assign(f,{k:'',n:0,o:'',q:document.getElementById('hq').value});location.hash==='#safn'?route():location.hash='safn'}}
+
+const seg=(name,opts)=>`<div class="seg" role="group" aria-label="${name}">${opts.map(([v,t])=>`<button type="button" data-f="${name}" data-v="${v}">${t}</button>`).join('')}</div>`;
+function lib(){m.innerHTML=`<div class="w"><h1 style="padding-top:26px">Stöðusafn</h1><div class="bar"><input id="q" type="search" aria-label="Leita að stöðu" placeholder="Leita að stöðu" value="${esc(f.q)}">
+${seg('Flokkur',[['','Allt'],['y','Yin'],['a','Alhliða']])}${seg('Stig',[[0,'Öll stig'],[1,LV[1]],[2,LV[2]],[3,LV[3]]])}
+<select id="o" aria-label="Líkamssvæði"><option value="">Öll líkamssvæði</option>${AREAS.map(a=>`<option${f.o===a?' selected':''}>${a}</option>`).join('')}</select></div><p class="soft" id="cnt" aria-live="polite"></p><div class="g" id="g" style="padding-top:14px"></div></div>`;
+const draw=()=>{const q=norm(f.q.trim());const r=ids.filter(i=>{const p=POSES[i];return(!f.k||p.k.includes(f.k))&&(!f.n||p.n===f.n)&&(!f.o||p.o.includes(f.o)||p.o[0]==='Allur líkaminn')&&(!q||norm([p.is,p.en,p.sa,...p.o].join(' ')).includes(q))});
+ document.getElementById('g').innerHTML=r.map(i=>card(i,f.k)).join('');
+ document.getElementById('cnt').innerHTML=r.length?`${r.length} ${r.length%10===1&&r.length%100!==11?'staða':'stöður'}`:'Engin staða fannst. <button class="btn" id="clr" type="button">Hreinsa síur</button>';
+ const c=document.getElementById('clr');if(c)c.onclick=()=>{Object.assign(f,{k:'',n:0,o:'',q:''});lib()};
+ m.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==='Stig'?+b.dataset.v===f.n:b.dataset.v===f.k))};
+document.getElementById('q').oninput=e=>{f.q=e.target.value;draw()};document.getElementById('o').onchange=e=>{f.o=e.target.value;draw()};
+m.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{b.dataset.f==='Stig'?f.n=+b.dataset.v:f.k=b.dataset.v;draw()});draw()}
+
+function classes(){m.innerHTML=`<div class="w"><h1 style="padding-top:26px">Videotímar</h1><p style="padding-top:8px">Opnaðu tíma til að sjá allar stöðurnar sem eru skráðar í honum.</p>${['y','a'].map(k=>`<section><h2>${FL[k]}</h2><div class="t">${CLASSES.filter(c=>c.k===k).map(tcard).join('')}</div></section>`).join('')}</div>`}
+
+let last='';
+function klass(c){m.innerHTML=`<div class="w"><div class="top"><div id="sv" class="strip ${c.k}" style="padding-block:28px">${[0,1,2,3,4,5].map(i=>fig(c.st[Math.round(i*(c.st.length-1)/5)])).join('')}</div>
+<div class="info"><h1>${c.is}</h1><p>${FL[c.k]}, ${c.min} mínútur. ${lv(c.n)}</p><p>${c.um}</p><p><strong>Áhöld:</strong> ${c.tool}</p>${vid(c.yt,'Horfa á tímann')}<p class="soft sm">Yoga with Kassandra: ${esc(c.en)}. Á ensku.</p></div></div>
+<section><h2>Stöðurnar í tímanum</h2><ol class="st">${c.st.map(i=>`<li><a class="${last===c.id+i?'last':''}" href="#stada-${i}--${c.id}"><span class="pic ${tone(i,c.k)}">${fig(i)}</span><span><strong>${POSES[i].is}</strong><span class="soft sm">${POSES[i].en}</span></span></a></li>`).join('')}</ol>
+<p class="soft sm" style="padding-top:18px">${c.all?'Listinn nær yfir allan tímann, í þeirri röð sem stöðurnar koma fyrst fyrir.':'Þetta eru stöðurnar sem kennarinn telur upp. Fleiri geta komið fyrir í videoinu.'} <a href="${c.src}" target="_blank" rel="noopener">Listi kennarans</a></p></section></div>`}
+
+function pose(id,c){const p=POSES[id],k=tone(id,c&&c.k),i=c?c.st.indexOf(id):-1,uses=CLASSES.filter(x=>x.st.includes(id));
+const pn=(j,t)=>c&&c.st[j]?`<a class="btn" href="#stada-${c.st[j]}--${c.id}">${t}: ${POSES[c.st[j]].is}</a>`:'<span></span>';
+if(c)last=c.id+id;
+m.innerHTML=`${c?`<div class="back"><div class="w"><a href="#timi-${c.id}">← Til baka í tímann: ${c.is}</a><span class="x">Staða ${i+1} af ${c.st.length}</span></div></div>`:`<div class="w" style="padding-top:12px"><a href="#safn">← Stöðusafn</a></div>`}
+<div class="w"><div class="top"><div id="sv" class="pic ${k}">${fig(id,'Teikning af stöðunni '+p.is)}</div><div class="info"><h1>${p.is}</h1><p class="soft">${p.en}${p.sa?`<br><i lang="sa-Latn">${p.sa}</i>`:''}</p><p>${[...p.k].map(x=>FL[x]).join(' og ')}. ${lv(p.n)}</p><p><strong>Svæði:</strong> ${p.o.join(', ')}</p>${vid(VIDEO[id][0],'Horfa á kennsluvideo')}<p class="soft sm">${esc(VIDEO[id][1])}, ${VIDEO[id][2]} mín, erlent video.${VIDEO[id][3]?' '+VIDEO[id][3]:''}</p></div></div>
+<section class="two"><div><h2 style="margin-bottom:10px">Skref fyrir skref</h2><ol class="s">${p.s.split('|').map(s=>`<li>${s}</li>`).join('')}</ol></div><dl><dt>Ávinningur</dt><dd>${p.g}</dd><dt>Varúð</dt><dd>${p.v}</dd><dt>Léttari útgáfa</dt><dd>${p.e}</dd></dl></section>
+${c?`<div class="pn">${pn(i-1,'Fyrri')}${pn(i+1,'Næsta')}</div>`:''}
+<section><h2>Videotímar með þessari stöðu</h2>${uses.length?`<div class="t">${uses.map(tcard).join('')}</div>`:'<p>Staðan er ekki skráð í neinum tíma enn.</p>'}</section></div>`}
+
+const pos={};let cur='';addEventListener('scroll',()=>{pos[cur]=scrollY},{passive:true});
+function route(){const h=location.hash.slice(1),prev=cur;let t='Yogasafnið',n='';cur=h;
+ const s=h.match(/^stada-(.+?)(?:--(.+))?$/),k=h.match(/^timi-(.+)$/),keep=pos[h]||0;let restore=false;
+ if(s&&POSES[s[1]]){const c=s[2]&&cls(s[2]);pose(s[1],c&&c.st.includes(s[1])?c:null);t=POSES[s[1]].is;n=c?'timar':'safn'}
+ else if(k&&cls(k[1])){klass(cls(k[1]));t=cls(k[1]).is;n='timar';restore=prev.endsWith('--'+k[1])}
+ else if(/^safn/.test(h)){if(h==='safn-yin')Object.assign(f,{k:'y',n:0,o:'',q:''});if(h==='safn-alhlida')Object.assign(f,{k:'a',n:0,o:'',q:''});lib();t='Stöðusafn';n='safn';restore=prev.startsWith('stada')}
+ else if(h==='timar'){classes();t='Videotímar';n='timar';restore=prev.startsWith('timi')}
+ else home();
+ document.title=t==='Yogasafnið'?t:t+' – Yogasafnið';
+ for(const x of['safn','timar']){const e=document.getElementById('n-'+x);x===n?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current')}
+ scrollTo(0,restore?keep:0);if(prev!==h)m.focus({preventScroll:true})}
+addEventListener('hashchange',route);route();
+}</script></body></html>
