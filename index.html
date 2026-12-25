@@ -69,7 +69,7 @@ footer{background:var(--plum);color:#e9dcf3;padding-block:26px;font-size:16px}
 <header><div class="w"><a class="logo" href="#forsida">Yogasafnið</a><nav aria-label="Aðalvalmynd"><a href="#safn" id="n-safn">Stöður</a><a href="#timar" id="n-timar">Videotímar</a></nav></div></header>
 <main id="m" tabindex="-1" style="outline:0"></main>
 <footer><div class="w"><p>Hlustaðu á líkamann og hættu ef þú finnur sting. Leitaðu ráða hjá lækni eða sjúkraþjálfara ef þú ert með meiðsli, sjúkdóm eða á meðgöngu.</p><p style="padding-top:8px">Videoin eru í eigu þeirra sem gerðu þau og spilast frá YouTube.</p></div></footer>
-<script src="data.js"></script>
+<script src="data.js?v=2"></script>
 <script>{
 const m=document.getElementById('m'),LV=['','Auðvelt','Miðlungs','Krefjandi'],FL={y:'Yin',a:'Alhliða'};
 const AREAS=['Mjaðmir','Bak','Fætur','Axlir og bringa','Kviður og miðja'];
@@ -82,10 +82,12 @@ const INN=/(^|\.)kerfi\.pro$|\.github\.io$|^localhost$/.test(location.hostname);
 const EN_US=['zBdY96ZoOgM','M1gEGLtF1p0','dSQF5O3dLOk','f7su7pc4CHg','8KsyQvwi85Q'];
 let ytApi;
 const loadYT=()=>ytApi??=new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytApi=null;no()};document.head.append(s)});
+// Stillingin virkar aðeins eftir að spilun er hafin; ef hún er send fyrr birtist enginn texti.
 const texti=(f,id)=>loadYT().then(()=>{if(!f.isConnected)return;
- const t0=Date.now(),set=()=>{try{if(!p.getOptions().includes('captions'))return false;p.setOption('captions','track',{languageCode:EN_US.includes(id)?'en-US':'en',translationLanguage:{languageCode:'is',languageName:'Íslenska'}});return true}catch{return false}};
- const p=new YT.Player(f,{events:{onApiChange:()=>{if(Date.now()-t0<9e4)set()}}});
- let n=0;const t=setInterval(()=>{if(set())n++;if(n>2||!f.isConnected||Date.now()-t0>9e4)clearInterval(t)},500)}).catch(()=>{});
+ let done=false;
+ const set=()=>{try{if(f.isConnected)p.setOption('captions','track',{languageCode:EN_US.includes(id)?'en-US':'en',translationLanguage:{languageCode:'is',languageName:'Íslenska'}})}catch{}};
+ const go=s=>{if(s!==1||done)return;done=true;for(const t of [0,1500,5000])setTimeout(set,t)};
+ const p=new YT.Player(f,{events:{onReady:()=>go(p.getPlayerState()),onStateChange:e=>go(e.data)}})}).catch(()=>{});
 const vid=(id,t)=>`<a class="btn go" data-yt="${id}" data-t="${esc(t)}" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">▶ ${INN?t:t+' á YouTube'}</a>`;
 document.addEventListener('click',e=>{const a=e.target.closest('[data-yt]');if(!a||!INN||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
  const b=document.getElementById('sv'),i=document.createElement('iframe');i.src=`https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0&playsinline=1&cc_load_policy=1&hl=is&enablejsapi=1&origin=${location.origin}`;i.title=a.dataset.t;i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;i.referrerPolicy='strict-origin-when-cross-origin';
