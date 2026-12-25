@@ -44,7 +44,7 @@ section{padding-top:36px}section>h2{margin-bottom:16px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{border:1.5px solid var(--line);background:none;border-radius:8px;padding:4px 14px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
 /* tími og staða */
 .play{align-self:start;border-radius:12px;overflow:hidden;background:#000}.play iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
-.back{background:var(--sun);color:#2a1838}.back .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
+.back{position:sticky;top:0;z-index:2;background:var(--sun);color:#2a1838}.back .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
 .back a{color:inherit;font-weight:700;min-height:48px;display:inline-flex;align-items:center}.back .x{margin-left:auto}
 .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;padding-top:28px;align-items:center}
 .info{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
@@ -57,6 +57,9 @@ dl{margin:0}dt{font-weight:800;font-size:20px}dd{margin:0 0 16px}
 .pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:32px}
 footer{background:var(--plum);color:#e9dcf3;padding-block:26px;font-size:16px}
 @media(max-width:720px){.top,.two{grid-template-columns:minmax(0,1fr)}.duo a{padding-top:20px}.duo a span{font-size:16px;line-height:1.3}header .w{column-gap:16px}nav{gap:16px}}
+@media(max-width:600px){.back .w{flex-wrap:nowrap}.back .x{flex:none;font-size:16px}.back a{line-height:1.2;padding-block:6px}.seg{width:100%;gap:5px}.seg button{flex:1 1 auto;padding:4px 6px;font-size:16px}.bar select{width:100%}.pn .btn{width:100%}}
+@media(max-width:720px),(max-height:500px){#sv.pic svg{max-height:min(230px,60vh)}}
+@media(max-width:350px){.c h3{font-size:16px!important}}
 @media(max-width:430px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}.c h3{font-size:18px}}
 </style></head><body>
 <header><div class="w"><a class="logo" href="#forsida">Yogasafnið</a><nav aria-label="Aðalvalmynd"><a href="#safn" id="n-safn">Stöður</a><a href="#timar" id="n-timar">Videotímar</a></nav></div></header>
@@ -117,7 +120,7 @@ function klass(c){m.innerHTML=`<div class="w"><div class="top"><div id="sv" clas
 function pose(id,c){const p=POSES[id],k=tone(id,c&&c.k),i=c?c.st.indexOf(id):-1,uses=CLASSES.filter(x=>x.st.includes(id));
 const pn=(j,t)=>c&&c.st[j]?`<a class="btn" href="#stada-${c.st[j]}--${c.id}">${t}: ${POSES[c.st[j]].is}</a>`:'<span></span>';
 if(c)last=c.id+id;
-m.innerHTML=`${c?`<div class="back"><div class="w"><a href="#timi-${c.id}">← Til baka í tímann: ${c.is}</a><span class="x">Staða ${i+1} af ${c.st.length}</span></div></div>`:`<div class="w" style="padding-top:12px"><a href="#safn">← Stöðusafn</a></div>`}
+m.innerHTML=`${c?`<div class="back"><div class="w"><a href="#timi-${c.id}">← Til baka í tímann: ${c.is}</a><span class="x">${i+1} af ${c.st.length}</span></div></div>`:`<div class="w" style="padding-top:12px"><a href="#safn">← Stöðusafn</a></div>`}
 <div class="w"><div class="top"><div id="sv" class="pic ${k}">${fig(id,'Teikning af stöðunni '+p.is)}</div><div class="info"><h1>${p.is}</h1><p class="soft">${p.en}${p.sa?`<br><i lang="sa-Latn">${p.sa}</i>`:''}</p><p>${[...p.k].map(x=>FL[x]).join(' og ')}. ${lv(p.n)}</p><p><strong>Svæði:</strong> ${p.o.join(', ')}</p>${vid(VIDEO[id][0],'Horfa á kennsluvideo')}<p class="soft sm">${esc(VIDEO[id][1])}, ${VIDEO[id][2]} mín, erlent video.${VIDEO[id][3]?' '+VIDEO[id][3]:''}</p></div></div>
 <section class="two"><div><h2 style="margin-bottom:10px">Skref fyrir skref</h2><ol class="s">${p.s.split('|').map(s=>`<li>${s}</li>`).join('')}</ol></div><dl><dt>Ávinningur</dt><dd>${p.g}</dd><dt>Varúð</dt><dd>${p.v}</dd><dt>Léttari útgáfa</dt><dd>${p.e}</dd></dl></section>
 ${c?`<div class="pn">${pn(i-1,'Fyrri')}${pn(i+1,'Næsta')}</div>`:''}
