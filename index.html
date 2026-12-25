@@ -78,10 +78,18 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 const ids=Object.keys(POSES),cls=id=>CLASSES.find(c=>c.id===id);
 // Á eigin léni spilast video inni á síðunni. Þar sem innfelling er lokuð opnast þau á YouTube.
 const INN=/(^|\.)kerfi\.pro$|\.github\.io$|^localhost$/.test(location.hostname);
+// Kveikir á íslenskri vélþýðingu YouTube. Þetta er óskjalfest í spilaranum: bregðist það spilast videoið samt, með enskum texta.
+const EN_US=['zBdY96ZoOgM','M1gEGLtF1p0','dSQF5O3dLOk','f7su7pc4CHg','8KsyQvwi85Q'];
+let ytApi;
+const loadYT=()=>ytApi??=new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytApi=null;no()};document.head.append(s)});
+const texti=(f,id)=>loadYT().then(()=>{if(!f.isConnected)return;
+ const t0=Date.now(),set=()=>{try{if(!p.getOptions().includes('captions'))return false;p.setOption('captions','track',{languageCode:EN_US.includes(id)?'en-US':'en',translationLanguage:{languageCode:'is',languageName:'Íslenska'}});return true}catch{return false}};
+ const p=new YT.Player(f,{events:{onApiChange:()=>{if(Date.now()-t0<9e4)set()}}});
+ let n=0;const t=setInterval(()=>{if(set())n++;if(n>2||!f.isConnected||Date.now()-t0>9e4)clearInterval(t)},500)}).catch(()=>{});
 const vid=(id,t)=>`<a class="btn go" data-yt="${id}" data-t="${esc(t)}" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">▶ ${INN?t:t+' á YouTube'}</a>`;
 document.addEventListener('click',e=>{const a=e.target.closest('[data-yt]');if(!a||!INN||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
- const b=document.getElementById('sv'),i=document.createElement('iframe');i.src=`https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0&playsinline=1`;i.title=a.dataset.t;i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;i.referrerPolicy='strict-origin-when-cross-origin';
- b.className='play';b.removeAttribute('style');b.replaceChildren(i);b.scrollIntoView({block:'nearest'})});
+ const b=document.getElementById('sv'),i=document.createElement('iframe');i.src=`https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0&playsinline=1&cc_load_policy=1&hl=is&enablejsapi=1&origin=${location.origin}`;i.title=a.dataset.t;i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;i.referrerPolicy='strict-origin-when-cross-origin';
+ b.className='play';b.removeAttribute('style');b.replaceChildren(i);texti(i,a.dataset.yt);b.scrollIntoView({block:'nearest'})});
 const f={k:'',n:0,o:'',q:''};
 const pl=(p,w,c)=>p?`<polyline points="${p}" stroke="var(--${c})" stroke-width="${w}"/>`:'';
 // Teiknar mynd stöðu út frá liðapunktum í data.js
@@ -137,7 +145,7 @@ function classes(){m.innerHTML=`<div class="w"><h1 style="padding-top:26px">Vide
 
 let last='';
 function klass(c){m.innerHTML=`<div class="w"><div class="top"><div id="sv" class="strip ${c.k}" style="padding-block:28px">${[0,1,2,3,4,5].map(i=>fig(c.st[Math.round(i*(c.st.length-1)/5)])).join('')}</div>
-<div class="info"><h1>${c.is}</h1><p>${FL[c.k]}, ${c.min} mínútur. ${lv(c.n)}</p><p>${c.um}</p><p><strong>Áhöld:</strong> ${c.tool}</p>${vid(c.yt,'Horfa á tímann')}<p class="soft sm">Yoga with Kassandra: ${esc(c.en)}. Á ensku.</p></div></div>
+<div class="info"><h1>${c.is}</h1><p>${FL[c.k]}, ${c.min} mínútur. ${lv(c.n)}</p><p>${c.um}</p><p><strong>Áhöld:</strong> ${c.tool}</p>${vid(c.yt,'Horfa á tímann')}<p class="soft sm">Yoga with Kassandra: ${esc(c.en)}. Á ensku${INN?' með íslenskum vélþýddum texta':''}.</p></div></div>
 <section><h2>Stöðurnar í tímanum</h2><ol class="st">${c.st.map(i=>`<li><a class="${last===c.id+i?'last':''}" href="#stada-${i}--${c.id}"><span class="pic ${tone(i,c.k)}">${fig(i)}</span><span><strong>${POSES[i].is}</strong><span class="soft sm">${POSES[i].en}</span></span></a></li>`).join('')}</ol>
 <p class="soft sm" style="padding-top:18px">${c.all?'Listinn nær yfir allan tímann, í þeirri röð sem stöðurnar koma fyrst fyrir.':'Þetta eru stöðurnar sem kennarinn telur upp. Fleiri geta komið fyrir í videoinu.'} <a href="${c.src}" target="_blank" rel="noopener">Listi kennarans</a></p></section></div>`}
 
@@ -145,7 +153,7 @@ function pose(id,c){const p=POSES[id],k=tone(id,c&&c.k),i=c?c.st.indexOf(id):-1,
 const pn=(j,t)=>c&&c.st[j]?`<a class="btn" href="#stada-${c.st[j]}--${c.id}">${t}: ${POSES[c.st[j]].is}</a>`:'<span></span>';
 if(c)last=c.id+id;
 m.innerHTML=`${c?`<div class="back"><div class="w"><a href="#timi-${c.id}">← Til baka í tímann: ${c.is}</a><span class="x">${i+1} af ${c.st.length}</span></div></div>`:`<div class="w" style="padding-top:12px"><a href="#safn">← Stöðusafn</a></div>`}
-<div class="w"><div class="top"><div id="sv" class="pic ${k}">${fig(id,'Teikning af stöðunni '+p.is)}</div><div class="info"><h1>${p.is}</h1><p class="soft">${p.en}${p.sa?`<br><i lang="sa-Latn">${p.sa}</i>`:''}</p><p>${[...p.k].map(x=>FL[x]).join(' og ')}. ${lv(p.n)}</p><p><strong>Svæði:</strong> ${p.o.join(', ')}</p>${vid(VIDEO[id][0],'Horfa á kennsluvideo')}<p class="soft sm">${esc(VIDEO[id][1])}, ${VIDEO[id][2]} mín, erlent video.${VIDEO[id][3]?' '+VIDEO[id][3]:''}</p></div></div>
+<div class="w"><div class="top"><div id="sv" class="pic ${k}">${fig(id,'Teikning af stöðunni '+p.is)}</div><div class="info"><h1>${p.is}</h1><p class="soft">${p.en}${p.sa?`<br><i lang="sa-Latn">${p.sa}</i>`:''}</p><p>${[...p.k].map(x=>FL[x]).join(' og ')}. ${lv(p.n)}</p><p><strong>Svæði:</strong> ${p.o.join(', ')}</p>${vid(VIDEO[id][0],'Horfa á kennsluvideo')}<p class="soft sm">${esc(VIDEO[id][1])}, ${VIDEO[id][2]} mín, erlent video.${INN?' Íslenski textinn er vélþýddur.':''}${VIDEO[id][3]?' '+VIDEO[id][3]:''}</p></div></div>
 <section class="two"><div><h2 style="margin-bottom:10px">Skref fyrir skref</h2><ol class="s">${p.s.split('|').map(s=>`<li>${s}</li>`).join('')}</ol></div><dl><dt>Ávinningur</dt><dd>${p.g}</dd><dt>Varúð</dt><dd>${p.v}</dd><dt>Léttari útgáfa</dt><dd>${p.e}</dd></dl></section>
 ${c?`<div class="pn">${pn(i-1,'Fyrri')}${pn(i+1,'Næsta')}</div>`:''}
 <section><h2>Videotímar með þessari stöðu</h2>${uses.length?`<div class="t">${uses.map(tcard).join('')}</div>`:'<p>Staðan er ekki skráð í neinum tíma enn.</p>'}</section></div>`}
