@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: 22
       - run: node test.js
-      - run: mkdir dist && cp index.html data.js dist/
+      - run: mkdir dist && cp index.html data.js favicon.svg favicon.ico apple-touch-icon.png dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
